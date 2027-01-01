@@ -1,0 +1,100 @@
+/* HAVOC : Red Neon Skywave. Loaded last; remove its <link> in index.html to drop the effects. */
+:root { --bg-0: #070205; --neon: hsl(calc(var(--h) + -0) 100% 56%); --neon-soft: hsl(calc(var(--h) + -0) 100% 56% / .45);
+  --panel: hsl(calc(var(--h) + -8) 62% 7% / .66); --panel-strong: hsl(calc(var(--h) + -8) 62% 7% / .94); --panel-hover: hsl(calc(var(--h) + -6) 69% 13% / .76);
+  --line: hsl(calc(var(--h) + -1) 100% 60% / .28); --line-strong: hsl(calc(var(--h) + -2) 100% 64% / .55); --muted: hsl(calc(var(--h) + -5) 21% 73%); --dim: hsl(calc(var(--h) + -6) 13% 56%); --text: hsl(calc(var(--h) + 2) 56% 96%); --bad: #ff8a3d; --bad-bg: rgba(255, 138, 61, .12); }
+
+/* sky (painted on body so the waves sit above it and below the app) */
+body { background:
+  radial-gradient(1000px 420px at 50% -8%, hsl(calc(var(--h) + -1) 100% 54% / .34), transparent 68%),
+  radial-gradient(800px 500px at 100% 40%, hsl(calc(var(--h) + -6) 100% 29% / .26), transparent 65%),
+  linear-gradient(180deg, #0a0206, hsl(calc(var(--h) + -16) 71% 4%) 55%, hsl(calc(var(--h) + -12) 75% 6%)) #070205; }
+#app > * { z-index: 1; }
+.login, .shell, .center-screen { background: transparent; }
+.login .veil { display: none; }
+
+/* waves */
+.skywave { position: fixed; left: 0; right: 0; bottom: 0; height: 320px; pointer-events: none; overflow: hidden; }
+.skywave i { position: absolute; inset: 0 auto 0 0; width: calc(100% + 1600px); -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; mask-position: 0 100%; mask-size: 1600px 320px; -webkit-mask-size: 1600px 320px; animation: skywave linear infinite; }
+.skywave i:nth-child(1) { background: hsl(var(--h) 95% 34%); -webkit-mask-image: url("../assets/wave-back.svg"); mask-image: url("../assets/wave-back.svg"); animation-duration: 38s; }
+.skywave i:nth-child(2) { background: hsl(var(--h) 95% 54%); -webkit-mask-image: url("../assets/wave-mid.svg"); mask-image: url("../assets/wave-mid.svg"); animation-duration: 24s; animation-direction: reverse; }
+.skywave i:nth-child(3) { background: hsl(var(--h) 95% 68%); -webkit-mask-image: url("../assets/wave-front.svg"); mask-image: url("../assets/wave-front.svg"); animation-duration: 16s; }
+@keyframes skywave { to { transform: translateX(-1600px); } }
+
+/* neon glow */
+.card, .side-panel, .access, .modal { border-color: var(--line); box-shadow: 0 0 0 1px hsl(calc(var(--h) + -0) 100% 56% / .08), 0 0 22px hsl(calc(var(--h) + -0) 100% 56% / .16), inset 0 0 24px hsl(calc(var(--h) + -0) 100% 56% / .06), 0 18px 46px rgba(0, 0, 0, .5); }
+.card.hover:hover { box-shadow: 0 0 30px hsl(calc(var(--h) + -0) 100% 56% / .38), inset 0 0 24px hsl(calc(var(--h) + -0) 100% 56% / .1); }
+.page-head h1, .brand b, .srv-name, .stat .num, .access h2 { text-shadow: 0 0 10px var(--neon-soft), 0 0 26px hsl(calc(var(--h) + -0) 100% 56% / .35); }
+.logo, .nav a.active, .btn.primary, .bar i { filter: drop-shadow(0 0 8px var(--neon-soft)); }
+.nav a.active { border-color: var(--neon); box-shadow: 0 0 18px hsl(calc(var(--h) + -0) 100% 56% / .45), inset 0 0 18px hsl(calc(var(--h) + -0) 100% 56% / .25); }
+.ico-tile .ico, .action svg, .chart .line { filter: drop-shadow(0 0 5px var(--neon)); }
+.ico-tile { border: 1px solid var(--line); }
+.titlebar { color: var(--neon); text-shadow: 0 0 10px var(--neon); }
+.login-title { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .3em; filter: drop-shadow(0 0 14px var(--neon-soft)); }
+.input:focus-within { box-shadow: 0 0 0 3px hsl(calc(var(--h) + -0) 100% 56% / .2), 0 0 18px hsl(calc(var(--h) + -0) 100% 56% / .45); }
+
+/* the login card holds one column of fields, so centre it */
+.access { grid-template-columns: 1fr; width: min(560px, 100%); justify-self: center; }
+
+/* readable glass surfaces and neutral secondary text */
+.access, .side-panel { background: hsl(calc(var(--h) + -8) 65% 7% / .68); }
+.access .sub, .keybox, .login-foot { color: var(--muted); }
+.input input::placeholder { color: var(--dim); }
+
+/* full-screen background picture: above the waves' sky, behind the whole UI. */
+.wallpaper { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.wallpaper .follow { position: absolute; left: 50%; top: 50%; width: calc(max(100vw, 100vh) * 1.06); aspect-ratio: 720 / 716; translate: -50% -50%; will-change: transform; }
+.wallpaper .art { position: relative; width: 100%; height: 100%; opacity: var(--wall); animation: breathe 18s ease-in-out infinite; }
+.wallpaper img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wallpaper .lid { clip-path: inset(0 0 65.58% 0); animation: blink 4.8s ease-in-out infinite; }
+@keyframes blink {
+  0%, 90%, 100% { clip-path: inset(0 0 65.58% 0); }
+  93%, 94.5% { clip-path: inset(0 0 51.01% 0); }
+  98% { clip-path: inset(0 0 65.58% 0); }
+}
+@keyframes breathe { 50% { transform: scale(1.025) translate(-6px, -4px); } }
+.skywave { opacity: .85; }
+#app:has(.shell) { z-index: 1; }
+body:has(.shell) .wallpaper .art { opacity: calc(var(--wall) * .7); }
+body:has(.shell) .card { backdrop-filter: none; background: hsl(calc(var(--h) + -8) 62% 7% / .5); }
+body.reduce-motion .wallpaper .art { animation: none; }
+
+/* ---------------- themes: each one is a hue, some add their own sky ---------------- */
+:root { --h: 352; --wall: .24; }
+html[data-theme="neon"] { --h: 352; }
+html[data-theme="starlight"] { --h: 252; }
+html[data-theme="midnight"] { --h: 218; }
+html[data-theme="emerald"] { --h: 150; }
+html[data-theme="sunset"] { --h: 22; }
+html[data-theme="bloodmoon"] { --h: 2; }
+html[data-theme="starlight"] body { background:
+  radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 31% 62%, #fff, transparent),
+  radial-gradient(2px 2px at 68% 12%, #fff, transparent), radial-gradient(1px 1px at 83% 44%, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 92% 76%, #fff, transparent), radial-gradient(1px 1px at 47% 33%, #fff, transparent),
+  radial-gradient(1000px 500px at 50% -10%, rgba(190, 180, 255, .34), transparent 70%), linear-gradient(180deg, #07061a, #171236); }
+html[data-theme="sunset"] body { background:
+  radial-gradient(circle at 50% 108%, #ffd27a 0, #ff8a3d 14%, transparent 46%),
+  linear-gradient(180deg, #140a2e, #4a1440 45%, #9a2f3c 78%, #c95a2b); }
+html[data-theme="bloodmoon"] body { background:
+  radial-gradient(circle at 84% 17%, #ff6a4d 0 62px, #a80f12 64px 86px, rgba(150, 0, 0, .35) 90px, transparent 260px),
+  linear-gradient(180deg, #050000, #100101 60%, #260303); }
+
+/* attribute colours inside the charts and the orbit ring */
+[stop-color="#f6304b"], [stop-color="#f8596e"] { stop-color: hsl(var(--h) 92% 62%); }
+[stroke="#f6304b"], [stroke="#f7465e"], [stroke="#f8596e"] { stroke: hsl(var(--h) 92% 62%); }
+[fill="#f6304b"], [fill="#f7465e"], [fill="#f8596e"] { fill: hsl(var(--h) 92% 62%); }
+
+.particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+img.logo { border-radius: 24%; object-fit: cover; }
+.kx-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kx-theme { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: inherit; cursor: pointer; }
+.kx-theme.on { border-color: var(--neon); box-shadow: 0 0 16px var(--neon-soft); }
+.kx-swatch { width: 24px; height: 24px; border-radius: 50%; flex: none; }
+.kx-swatch.neon { background: linear-gradient(135deg, #ff5a6e, #d0001f); }
+.kx-swatch.starlight { background: linear-gradient(135deg, #fff, #7a6cf0); }
+.kx-swatch.midnight { background: linear-gradient(135deg, #3d7bff, #07133a); }
+.kx-swatch.emerald { background: linear-gradient(135deg, #3ee08f, #06482a); }
+.kx-swatch.sunset { background: linear-gradient(135deg, #ffc15e, #c2306b); }
+.kx-swatch.bloodmoon { background: radial-gradient(circle at 40% 40%, #ff6a4d, #5a0000); }
+.kx-range { width: 100%; accent-color: hsl(var(--h) 95% 56%); }
+.input select { width: 100%; background: transparent; color: inherit; border: 0; outline: 0; font: inherit; }
+.input select option { background: hsl(var(--h) 45% 8%); color: #fff; }

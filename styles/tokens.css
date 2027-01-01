@@ -1,0 +1,14 @@
+:root {
+  --bg-0: hsl(calc(var(--h) + 1) 43% 4%); --bg-1: hsl(calc(var(--h) + -4) 33% 6%); --bg-2: hsl(calc(var(--h) + 3) 27% 9%);
+  --panel: hsl(calc(var(--h) + -1) 26% 15% / .58); --panel-strong: hsl(calc(var(--h) + 2) 28% 14% / .86); --panel-hover: hsl(calc(var(--h) + -0) 92% 38% / .66);
+  --line: hsl(calc(var(--h) + 0) 92% 66% / .16); --line-strong: hsl(calc(var(--h) + 0) 92% 66% / .34);
+  --accent: hsl(calc(var(--h) + -0) 92% 58%); --accent-2: hsl(calc(var(--h) + -0) 92% 45%); --accent-3: hsl(calc(var(--h) + 0) 81% 82%); --glow: hsl(calc(var(--h) + -0) 92% 58% / .2);
+  --text: hsl(calc(var(--h) + -0) 79% 95%); --muted: hsl(calc(var(--h) + -0) 92% 64%); --dim: hsl(calc(var(--h) + -0) 92% 51%);
+  --ok: #35d783; --ok-bg: rgba(53, 215, 131, .12); --warn: #f6b648; --bad: hsl(calc(var(--h) + -9) 100% 65%); --bad-bg: hsl(calc(var(--h) + -9) 100% 65% / .12);
+  --r-xl: 26px; --r-lg: 20px; --r-md: 14px; --r-sm: 10px;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Semibold", "Segoe UI", system-ui, sans-serif;
+  --font-serif: Cambria, "Palatino Linotype", Georgia, serif;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --sidebar-w: 262px;
+}

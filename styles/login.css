@@ -1,0 +1,55 @@
+.login { overflow: auto; display: grid; place-items: center; padding: 28px 24px; background:
+  radial-gradient(1100px 620px at 50% 8%, hsl(calc(var(--h) + -0) 92% 52% / .55), transparent 62%),
+  radial-gradient(900px 600px at 85% 90%, hsl(calc(var(--h) + -0) 92% 38% / .5), transparent 60%),
+  radial-gradient(700px 500px at 8% 80%, hsl(calc(var(--h) + 0) 92% 48% / .35), transparent 62%), hsl(calc(var(--h) + -4) 33% 6%); }
+.login .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; filter: blur(3px) saturate(.9); mix-blend-mode: screen; pointer-events: none; animation: artPan 24s ease-in-out infinite alternate; }
+@keyframes artPan { 0% { transform: scale(1.04) translate(0, 0); } 100% { transform: scale(1.14) translate(-1.5%, -1.2%); } }
+.login .veil { position: absolute; inset: 0; background: linear-gradient(180deg, hsl(calc(var(--h) + 0) 36% 9% / .15), hsl(calc(var(--h) + -4) 33% 6% / .72)); pointer-events: none; }
+.login .sparks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.spark { position: absolute; width: 14px; height: 14px; background: hsl(calc(var(--h) + -1) 80% 90%); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: .0; animation: twinkle 5s ease-in-out infinite; animation-delay: var(--d); left: var(--x); top: var(--y); transform: scale(var(--s, 1)); filter: drop-shadow(0 0 8px hsl(calc(var(--h) + 0) 92% 66%)); }
+@keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: .85; } }
+.login-wrap { position: relative; width: min(1120px, 100%); display: grid; justify-items: center; gap: 0; }
+
+.brand-mark { position: relative; width: 96px; height: 96px; margin-bottom: 22px; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-7px); } }
+.brand-mark .orbit { position: absolute; inset: -34px -62px; width: calc(100% + 124px); height: calc(100% + 68px); animation: orbit 22s linear infinite; opacity: .8; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.login-title { font-family: var(--font-display); font-size: clamp(38px, 5.2vw, 60px); font-weight: 700; letter-spacing: -.015em; line-height: 1.05; text-align: center; }
+.login-title .a { display: inline-block; background: linear-gradient(180deg, #ffffff, hsl(calc(var(--h) + -0) 80% 84%)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: havocDance 7s ease-in-out infinite; transform-origin: 50% 65%; }
+@keyframes havocDance {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  15%  { transform: translate(1px, -12px) rotate(-3deg); }
+  30%  { transform: translate(-4px, 0) rotate(3deg); }
+  45%  { transform: translate(3px, -7px) rotate(-2deg); }
+  60%  { transform: translate(-2px, 2px) rotate(2deg); }
+  75%  { transform: translate(2px, -4px) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.login-title .b { background: linear-gradient(180deg, hsl(calc(var(--h) + 0) 81% 82%), hsl(calc(var(--h) + 0) 92% 54%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tagline { display: flex; align-items: center; gap: 18px; margin: 12px 0 30px; color: hsl(calc(var(--h) + -0) 81% 87%); font-size: 17px; }
+.tagline::before, .tagline::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, hsl(calc(var(--h) + 0) 79% 85% / .7)); }
+.tagline::after { transform: scaleX(-1); }
+
+.access { width: 100%; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 44px; padding: 34px 44px 38px; border-radius: 40px; background: hsl(calc(var(--h) + -0) 92% 38% / .52); border: 1px solid hsl(calc(var(--h) + 0) 79% 81% / .22); backdrop-filter: blur(18px) saturate(1.05); box-shadow: 0 40px 100px hsl(calc(var(--h) + -1) 33% 8% / .55), inset 0 1px 0 rgba(255, 255, 255, .08); animation: fadeUp .8s var(--ease) both .1s; }
+.access .sep { background: linear-gradient(180deg, transparent, hsl(calc(var(--h) + 0) 79% 81% / .38), transparent); }
+.access section { display: grid; align-content: start; gap: 16px; }
+.tag { justify-self: start; padding: 7px 14px; border-radius: 9px; background: hsl(calc(var(--h) + 0) 92% 48% / .7); color: hsl(calc(var(--h) + -0) 78% 93%); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.access h2 { font-family: var(--font-display); font-size: 29px; font-weight: 700; margin-top: -4px; }
+.access .sub { color: hsl(calc(var(--h) + 0) 92% 66%); margin-top: -10px; margin-bottom: 4px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; margin-top: -2px; }
+.access .btn { height: 54px; font-size: 15.5px; margin-top: 4px; }
+.keybox { display: flex; gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line-strong); background: hsl(calc(var(--h) + 0) 92% 48% / .1); color: hsl(calc(var(--h) + 0) 92% 66%); font-size: 13px; line-height: 1.55; }
+.keybox b { color: var(--accent-3); font-weight: 600; letter-spacing: .02em; }
+.keybox .ico { color: var(--accent-3); }
+.login-foot { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: hsl(calc(var(--h) + 0) 92% 66%); font-size: 13.5px; opacity: .9; }
+.login-foot::before, .login-foot::after { content: ""; width: 80px; height: 1px; background: linear-gradient(90deg, transparent, hsl(calc(var(--h) + 0) 79% 85% / .5)); }
+.login-foot::after { transform: scaleX(-1); }
+@media (max-width: 1000px) { .access { grid-template-columns: 1fr; padding: 28px; gap: 28px; } .access .sep { display: none; } }
+
+.center-screen { display: grid; place-items: center; background: radial-gradient(800px 500px at 50% 30%, hsl(calc(var(--h) + 0) 92% 48% / .32), transparent 65%), var(--bg-0); padding: 24px; overflow: auto; }
+.center-card { width: min(520px, 100%); padding: 34px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.center-card.left { text-align: left; justify-items: stretch; }
+.center-card h1 { font-family: var(--font-serif); font-size: 28px; }
+.center-card p { color: var(--muted); line-height: 1.55; }
+.loader { width: 54px; height: 54px; border-radius: 50%; border: 3px solid hsl(calc(var(--h) + -0) 92% 58% / .22); border-top-color: var(--accent); animation: spin .9s linear infinite; }
+.log-tail { width: 100%; max-height: 150px; overflow: auto; padding: 12px 14px; text-align: left; border-radius: var(--r-md); background: rgba(0, 0, 0, .35); border: 1px solid var(--line); font: 12px/1.5 Consolas, "Cascadia Mono", monospace; color: var(--muted); user-select: text; white-space: pre-wrap; }

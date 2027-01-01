@@ -1,0 +1,36 @@
+<!-- ==================== index.html ==================== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net; font-src 'self'; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kyzex's Portal</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/login.css">
+  <link rel="stylesheet" href="styles/shell.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="styles/skywave.css">
+</head>
+<body>
+  <div class="titlebar"><span data-brand="appName">Kyzex's Portal</span></div>
+  <div class="skywave" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wallpaper" aria-hidden="true"><div class="follow"><div class="art"><img src="assets/wallpaper-eyes.webp" alt="" draggable="false"><img class="lid" src="assets/wallpaper-eyelid.webp" alt="" draggable="false"></div></div></div>
+  <canvas class="particles" aria-hidden="true"></canvas>
+  <div id="app"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <!-- Core scripts -->
+  <script type="module" src="js/engine.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/wallpaper.js"></script>
+  <script type="module" src="js/particles.js"></script>
+
+  <!-- NEW view -->
+  <script type="module" src="js/views/ultimateNuke.js"></script>
+</body>
+</html>
